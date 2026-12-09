@@ -1,4 +1,4 @@
-FROM ghcr.io/openclaw/openclaw:2026.12.4
+FROM ghcr.io/openclaw/openclaw:2026.12.5
 
 USER root
 
