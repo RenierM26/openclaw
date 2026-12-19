@@ -16,12 +16,11 @@ ENV HOMEBREW_NO_AUTO_UPDATE=1
 
 ENV PATH="/home/node/.openclaw/npm/node_modules/.bin:/home/node/.openclaw/npm/.bin:${WHISPER_VENV}/bin:${ANDROID_PLATFORM_TOOLS}:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:${PATH}"
 
-# 1) APT sources
+# 1) Third-party APT sources (Debian sources come from the base image)
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends ca-certificates curl gnupg; \
     mkdir -p -m 755 /etc/apt/keyrings; \
-    echo 'deb http://deb.debian.org/debian trixie main contrib non-free-firmware' > /etc/apt/sources.list.d/trixie.list; \
     curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
       | gpg --dearmor -o /etc/apt/keyrings/githubcli.gpg; \
     chmod go+r /etc/apt/keyrings/githubcli.gpg; \
@@ -85,7 +84,7 @@ RUN set -eux; \
       file \
       binutils-multiarch \
       locales; \
-    apt-get install -y --no-install-recommends -t trixie \
+    apt-get install -y --no-install-recommends \
       mesa-vulkan-drivers \
       vulkan-tools \
       libvulkan-dev \
